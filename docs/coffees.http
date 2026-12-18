@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:8081/api
+
+### 1. อ่านเมนูกาแฟทั้งหมด (200 OK)
+GET {{baseUrl}}/coffees
+
+### 2. อ่านเมนูกาแฟตาม id (200 OK)
+GET {{baseUrl}}/coffees/1
+
+### 3. อ่านเมนูกาแฟที่ไม่มีอยู่ (404 Not Found) -> แคปภาพหน้าจอนี้เป็น screenshots/lab04-get-404.png
+GET {{baseUrl}}/coffees/999
+
+### 4. เพิ่มเมนูกาแฟใหม่ (201 Created) -> แคปภาพหน้าจอนี้เป็น screenshots/lab04-post-201.png
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{
+  "name": "Matcha Espresso",
+  "price": 85,
+  "type": "iced",
+  "description": "มัทฉะพรีเมียมผสมช็อตเอสเพรสโซ"
+}
+
+### 5. เพิ่มเมนูกาแฟข้อมูลไม่ครบ (400 Bad Request)
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{
+  "name": "Only Name" 
+}
+
+### 6. แก้ไขข้อมูลบางฟิลด์และปิดสถานะการขาย (200 OK)
+PATCH {{baseUrl}}/coffees/1
+Content-Type: application/json
+
+{
+  "price": 60,
+  "available": false
+}
+
+### 7. ลบเมนูกาแฟ (204 No Content)
+DELETE {{baseUrl}}/coffees/2
